@@ -1,0 +1,225 @@
+/* The page is the neutral grey of a colour-grading room, so nothing around the
+   footage changes how its colours look. Colour is kept for state only. */
+:root {
+  --wall: #a9acab;
+  --panel: #c3c6c5;
+  --field: #e4e6e5;
+  --ink: #000;
+  --soft-ink: #2c3030;
+  --line: #7f8382;
+  --blue-tape: #1b3a93;
+  --yellow-tape: #f3c61a;
+  --red-tape: #8f1710;
+  --machined: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --gap: 1.5rem;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1rem/1.5 var(--text);
+}
+
+h1, h2, label, button { font-family: var(--machined); }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.5rem; font-weight: 700; }
+h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.15; }
+label { display: block; font-size: 1.0625rem; font-weight: 600; }
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+.bar-note { margin-left: auto; color: var(--soft-ink); }
+
+main {
+  display: grid;
+  gap: 2.5rem;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+main > * { min-width: 0; }
+
+.hint { max-width: 62ch; color: var(--soft-ink); font-size: 0.9375rem; }
+.notice {
+  padding: 0.75rem 1rem;
+  background: var(--red-tape);
+  color: #fff;
+}
+
+/* Fields and buttons */
+
+textarea, input, select {
+  display: block;
+  width: 100%;
+  margin-top: 0.375rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--field);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--text);
+}
+textarea { resize: vertical; }
+::placeholder { color: #555a59; opacity: 1; }
+
+button, .button {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1.0625rem/1.4 var(--machined);
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: var(--field); }
+button.primary { border-color: var(--blue-tape); background: var(--blue-tape); color: #fff; }
+button.primary:hover { background: #122a6e; }
+button.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+button:disabled { border-color: var(--line); background: transparent; color: #4d5251; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue-tape); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* The brief */
+
+.brief { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 3rem; }
+.idea { display: grid; gap: 0.75rem; align-content: start; }
+.idea label { font-size: 1.75rem; line-height: 1.15; }
+.idea textarea { margin: 0; padding: 1rem 1.125rem; font-size: 1.25rem; line-height: 1.5; }
+.film-length { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.film-length label { font-size: 1.0625rem; }
+.film-length input, .film-length select { width: 9rem; margin: 0; }
+.planning { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 2rem; padding: 0.75rem 1rem; background: var(--panel); }
+.planning[hidden] { display: none; }
+.planning p { margin: 0; }
+.setup { display: grid; gap: 0.5rem; align-content: start; }
+.setup .hint + label, .pair, #picture-row { margin-top: 0.75rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.picture-chosen { display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+.picture-chosen img { height: 5rem; }
+
+/* The film's name is a heading you can type in. */
+.film-title {
+  margin: 0 0 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-color: transparent transparent var(--line);
+  background: transparent;
+  font: 600 1.75rem/1.25 var(--machined);
+}
+.film-title:hover, .film-title:focus { background: var(--field); }
+.film-title:read-only { padding-left: 0; border-color: transparent; background: transparent; }
+.cut-head > :first-child { flex: 1 1 24rem; min-width: 0; }
+
+/* The strip: each shot is as wide as it is long */
+
+.cut-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem var(--gap);
+}
+.strip {
+  display: flex;
+  gap: 3px;
+  margin: 1rem 0 0;
+  padding: 14px 3px;
+  overflow-x: auto;
+  background:
+    repeating-linear-gradient(90deg, #a9acab 0 7px, transparent 7px 20px) 0 4px / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, #a9acab 0 7px, transparent 7px 20px) 0 calc(100% - 4px) / 100% 6px no-repeat,
+    #000;
+  list-style: none;
+}
+.strip li { flex: var(--seconds) 1 0; min-width: 7rem; }
+/* A chained shot has no gap, because the picture carries straight on. */
+.strip li.chained { margin-left: -3px; }
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #343837 center / cover no-repeat;
+  color: #fff;
+  text-align: left;
+}
+.frame:hover { background-color: #474c4b; }
+.frame span { padding: 0.125rem 0.5rem; background: rgb(0 0 0 / 72%); font-size: 0.9375rem; }
+.frame .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.frame .state { align-self: start; }
+.frame[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--yellow-tape); }
+.frame:focus-visible { outline-color: #fff; outline-offset: -8px; }
+.frame.rendering .state { background: var(--yellow-tape); color: #000; }
+.frame.failed .state { background: var(--red-tape); }
+.meter { position: absolute; inset: auto 0 0; height: 6px; background: var(--yellow-tape); transform-origin: left; }
+.meter.unknown { animation: waiting 1.6s ease-in-out infinite alternate; }
+@keyframes waiting { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* The desk: picture on the left, the shot's words on the right */
+
+.desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 3rem; margin-top: 1.5rem; }
+.viewer { display: grid; align-content: start; gap: 0.5rem; }
+.viewer video { display: block; width: 100%; max-height: 70vh; background: #000; }
+.viewer .empty { display: grid; place-items: center; min-height: 16rem; padding: 2rem; background: var(--panel); text-align: center; }
+.editor { display: grid; gap: 0.75rem; align-content: start; }
+.check { display: flex; align-items: center; gap: 0.625rem; font: 1rem/1.4 var(--text); }
+.check input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--blue-tape); }
+.length { max-width: 9rem; }
+.review { display: grid; gap: 0.5rem; padding: 1rem; background: var(--panel); }
+.review ul { margin: 0; padding-left: 1.25rem; }
+.failure { color: var(--red-tape); font-weight: 600; }
+
+.note-form { margin-top: 2rem; }
+.note-row { display: flex; gap: 0.75rem; align-items: stretch; margin-top: 0.375rem; }
+.note-row input { margin: 0; }
+.note-row button { flex: none; }
+
+/* The shelf */
+
+.films { margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.films li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--line);
+}
+.films img, .films .blank { width: 8rem; height: 4.5rem; background: #343837; object-fit: cover; }
+.films strong { display: block; font: 600 1.125rem/1.3 var(--machined); overflow-wrap: anywhere; }
+
+@media (max-width: 56rem) {
+  .brief, .desk { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .bar { flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .bar-note { order: 3; width: 100%; margin: 0; }
+  .bar button { margin-left: auto; }
+}
+@media (max-width: 36rem) {
+  .note-row { flex-direction: column; }
+  .films li { grid-template-columns: 5rem minmax(0, 1fr); }
+  .films img, .films .blank { width: 5rem; height: 3rem; }
+  .films .actions { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter.unknown { animation: none; }
+}

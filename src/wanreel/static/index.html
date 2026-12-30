@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>WanReel</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <h1>WanReel</h1>
+      <p id="director-state" class="bar-note"></p>
+      <button id="new-film" class="quiet" type="button">New film</button>
+    </header>
+
+    <main>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <section id="brief" class="brief" aria-label="Your idea">
+        <div class="idea">
+          <label for="idea">What happens in your film?</label>
+          <textarea id="idea" rows="6" maxlength="20000"
+            placeholder="A paper boat drifts down a rainy street, slips into a storm drain, and comes out on a wide calm sea at sunrise."></textarea>
+          <div class="film-length">
+            <label for="length">Film length</label>
+            <input id="length" type="number" min="0" step="any" inputmode="decimal" placeholder="Any" aria-describedby="length-hint">
+            <select id="length-unit" aria-label="Unit for the film length">
+              <option value="1">seconds</option>
+              <option value="60">minutes</option>
+              <option value="3600">hours</option>
+            </select>
+          </div>
+          <p id="length-hint" class="hint">Any length up to 24 hours. Leave it empty to let the shots decide.</p>
+          <div class="actions">
+            <button id="plan" class="primary" type="button">Plan shots with Claude</button>
+            <button id="split" type="button">Use my text, one shot per line</button>
+          </div>
+          <p id="plan-hint" class="hint"></p>
+        </div>
+        <div class="setup">
+          <label for="engine">Where to render</label>
+          <select id="engine"></select>
+          <p id="engine-note" class="hint"></p>
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <p id="model-note" class="hint"></p>
+          <div class="pair">
+            <div>
+              <label for="shape">Shape</label>
+              <select id="shape">
+                <option value="landscape">Landscape</option>
+                <option value="portrait">Portrait</option>
+              </select>
+            </div>
+            <div>
+              <label for="quality">Quality</label>
+              <select id="quality">
+                <option value="draft">Draft, faster</option>
+                <option value="final">Final, slower</option>
+              </select>
+            </div>
+          </div>
+          <div id="picture-row">
+            <label for="picture">First frame (optional picture)</label>
+            <input id="picture" type="file" accept="image/png,image/jpeg,image/webp">
+            <div id="picture-chosen" class="picture-chosen" hidden>
+              <img id="picture-preview" alt="Your first frame">
+              <button id="picture-remove" class="quiet" type="button">Remove picture</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="planning" class="planning" hidden>
+        <p id="planning-state" role="status"></p>
+        <button id="planning-stop" type="button">Stop planning</button>
+      </div>
+
+      <section id="cut" aria-label="Shots" hidden>
+        <div class="cut-head">
+          <div>
+            <input id="film-title" class="film-title" maxlength="80" aria-label="Film title" autocomplete="off">
+            <p id="film-state" aria-live="polite"></p>
+          </div>
+          <div id="film-actions" class="actions"></div>
+        </div>
+        <ol id="strip" class="strip"></ol>
+        <div class="desk">
+          <div id="viewer" class="viewer"></div>
+          <div id="editor" class="editor"></div>
+        </div>
+        <form id="note-form" class="note-form">
+          <label for="note">Ask Claude to change the plan</label>
+          <div class="note-row">
+            <input id="note" maxlength="2000" autocomplete="off"
+              placeholder="Make it night time, and end on the boat instead of the sea">
+            <button type="submit">Change the plan</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="shelf" aria-labelledby="shelf-title" hidden>
+        <h2 id="shelf-title">Your films</h2>
+        <ul id="films" class="films"></ul>
+      </section>
+    </main>
+  </body>
+</html>

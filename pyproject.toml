@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wanreel"
+description = "Turn an idea into a film of any length: Claude directs, Wan 2.2 and other open video models render."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["video-generation", "text-to-video", "image-to-video", "wan2.2", "diffusers", "claude"]
+dynamic = ["version"]
+dependencies = [
+    "anthropic>=2.25",
+    "fastapi>=0.170",
+    "gradio_client>=2.0",
+    "huggingface_hub>=1.0",
+    "imageio-ffmpeg>=0.6",
+    "numpy>=1.26",
+    "pillow>=12.0",
+    "python-multipart>=0.0.18",
+    "starlette>=1.11", # keeps its Windows file path fixes
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+local = [
+    "accelerate>=1.1",
+    "diffusers>=0.36,<1",
+    "ftfy>=6.3",
+    "sentencepiece>=0.2",
+    "torch>=2.5",
+    "transformers>=4.49",
+]
+dev = ["httpx>=0.28", "httpx2>=2.0", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.8"]
+
+[project.scripts]
+wanreel = "wanreel.__main__:main"
+
+[tool.hatch.version]
+path = "src/wanreel/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wanreel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["model: runs a tiny random-weight Wan model on the CPU (needs the local extra)"]
+
+[tool.coverage.run]
+source = ["wanreel"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT", "T20"]
+ignore = [
+    "S311", # seeds do not need secure randomness
+    "S603", # ffmpeg is run with a fixed program and a list of arguments, never a shell
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S106"]
