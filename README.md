@@ -26,7 +26,7 @@ Claude is optional. Without it, you write the shots yourself, one per line.
 You need Python 3.11 or newer.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/Shalinijha1/wanreel.git
 cd wanreel
 python -m venv .venv
 .venv/bin/pip install -e .        # Windows: .venv\Scripts\pip install -e .
